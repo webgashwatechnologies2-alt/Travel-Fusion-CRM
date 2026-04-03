@@ -1,0 +1,395 @@
+/**
+ * LeadManagement - Fresh & Polished Redesign (v2)
+ */
+
+ .lead-modern-polished {
+    padding: clamp(8rem, 0vw, 15rem) 0;
+    margin-bottom: 5%;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- Ambient Background Blobs --- */
+.lead-bg-blobs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.blob-p {
+    position: absolute;
+    top: 10%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(200, 50, 127, 0.04) 0%, transparent 70%);
+}
+
+.blob-b {
+    position: absolute;
+    bottom: 10%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(46, 49, 145, 0.04) 0%, transparent 70%);
+}
+
+.relative-z {
+    position: relative;
+    z-index: 10;
+}
+
+.modern-lead-flex {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+/* --- Left Visual Side --- */
+.lead-visual-side {
+    flex: 1.2;
+}
+
+.lead-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #c8327f;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.lead-headline {
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    font-weight: 950;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: #111827;
+    letter-spacing: -0.04em;
+}
+
+.text-grad {
+    background: linear-gradient(135deg, #2e3191 0%, #c8327f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.lead-subline {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #64748b;
+    margin-bottom: 40px;
+    max-width: 600px;
+}
+
+/* Browser Window Style */
+.lead-showcase-window {
+    background: #ffffff;
+    border-radius: 28px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.12);
+    overflow: visible; /* Allow emblems to float outside if needed */
+    position: relative;
+    transition: transform 0.4s ease;
+    max-height: 210px; /* Further decreased for a tighter, more polished fit */
+    z-index: 5;
+}
+
+.lead-showcase-window:hover {
+    transform: translateY(-5px);
+}
+
+.window-bar {
+    height: 44px;
+    background: #fdfdfd;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #f1f5f9;
+    border-radius: 28px 28px 0 0;
+}
+
+.window-bar .dots {
+    display: flex;
+    gap: 7px;
+}
+
+.window-bar .dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #e2e8f0;
+}
+
+.tab-indicator {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 3px 12px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #94a3b8;
+}
+
+.window-inner {
+    position: relative;
+    height: calc(100% - 44px);
+    overflow: hidden;
+    border-radius: 0 0 28px 28px;
+}
+
+.showcase-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+}
+
+/* Decorative Floating Emblems */
+.emblem {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    background: #fff;
+    border: 1px solid #eef2f6;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c8327f;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    z-index: 10;
+    animation: floatMove 4s ease-in-out infinite;
+    transition: transform 0.3s;
+}
+
+.emblem:hover { color: #2e3191; transform: scale(1.2); }
+
+.emb-plane { top: -22px; right: 40px; animation-delay: 0s; }
+.emb-globe { bottom: 40px; left: -22px; animation-delay: -1s; }
+.emb-compass { bottom: -22px; right: 80px; animation-delay: -2s; }
+
+/* Pulsing Play Button */
+.floating-play-btn {
+    position: absolute;
+    top: 50%; /* Reset to true center of the showcase window parent */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #ffffff;
+    color: #c8327f;
+    width: 64px; 
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    z-index: 20;
+    padding-left: 4px;
+}
+
+.play-pulse {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(200, 50, 127, 0.4);
+    border-radius: 50%;
+    animation: pulsePlay 2s ease-out infinite;
+    z-index: -1;
+}
+
+/* --- Right Side: Polished Frosted Cards --- */
+.lead-feature-side {
+    flex: 1;
+}
+
+.feature-stack-polished {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.frosted-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(241, 245, 249, 0.8);
+    border-radius: 28px;
+    padding: 24px 30px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    background-clip: padding-box;
+}
+
+.frosted-card:hover {
+    background: #ffffff;
+    transform: translateX(8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+    border-color: #e2e8f0;
+}
+
+.card-accent {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 4px;
+    height: 44px;
+    border-radius: 0 100px 100px 0;
+    transform: translateY(-50%);
+    opacity: 0.6;
+}
+
+.accent-pink { background: #c8327f; }
+.accent-blue { background: #2e3191; }
+.accent-green { background: #10b981; }
+
+.cap-icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.cap-icon-box.pink { background: #c8327f; }
+.cap-icon-box.blue { background: #2e3191; }
+.cap-icon-box.green { background: #10b981; }
+
+.cap-text h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.cap-text p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+/* --- CTA Block Polished --- */
+.lead-cta-block-polished {
+    margin-top: 30px;
+    padding: 0 10px;
+}
+
+.modern-lead-btn-v2 {
+    background: #111827;
+    color: #ffffff;
+    padding: 16px 36px;
+    border-radius: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.modern-lead-btn-v2:hover {
+    transform: translateY(-5px);
+    background: #2e3191;
+}
+
+.cta-trust {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.dot-sep {
+    width: 4px;
+    height: 4px;
+    background: #cbd5e1;
+    border-radius: 50%;
+}
+
+@keyframes floatMove {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes pulsePlay {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* --- Responsive --- */
+@media (max-width: 1200px) {
+    .modern-lead-flex {
+        flex-direction: column;
+        gap: 80px;
+    }
+
+    .lead-visual-side {
+        text-align: center;
+    }
+
+    .lead-subline {
+        margin: 0 auto 40px;
+    }
+
+    .frosted-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
+@media (max-width: 768px) {
+    .lead-modern-polished {
+        padding: clamp(6rem, 10vw, 10rem) 0;
+    }
+
+    .lead-headline {
+        font-size: 2.25rem;
+    }
+
+    .frosted-card {
+        flex-direction: column;
+        padding: 24px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .card-accent {
+        display: none;
+    }
+
+    .emblem {
+        transform: scale(0.8);
+    }
+
+    .modern-lead-btn-v2 {
+        width: 100%;
+        justify-content: center;
+    }
+}

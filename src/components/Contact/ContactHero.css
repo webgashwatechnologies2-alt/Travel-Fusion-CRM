@@ -1,0 +1,41 @@
+.contact-hero {
+    height: 450px;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    /* padding-top: 100px; */
+}
+
+.contact-hero-content h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.04em;
+}
+
+.contact-hero-content h1 span {
+    color: #2e3191;
+}
+
+.contact-hero-content p {
+    font-size: 1.25rem;
+    color: #94a3b8;
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .contact-hero {
+        height: 350px;
+    }
+
+    .contact-hero-content h1 {
+        font-size: 2.5rem;
+    }
+}

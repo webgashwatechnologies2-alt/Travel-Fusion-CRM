@@ -1,0 +1,214 @@
+/**
+ * Pricing v4 - Minimalist Executive Solution
+ * Strictly Following Reference Design System
+ */
+
+ .pricing-v4 {
+    background: #ffffff;
+    padding: 0 0 100px;
+}
+
+/* --- Surgical Header --- */
+.pricing-head-v4 {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 100px;
+}
+
+.p-badge-v4 {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 850;
+    color: #4f46e5;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 24px;
+}
+
+.pricing-head-v4 h2 {
+    font-size: clamp(2.5rem, 4vw, 3.8rem);
+    font-weight: 950;
+    color: #0b1120;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -0.04em;
+}
+
+.pricing-head-v4 p {
+    font-size: 1.25rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* --- Pricing Grid Architecture --- */
+.pricing-grid-v4 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.pricing-card-v4 {
+    position: relative;
+    padding: 80px 52px;
+    border-radius: 44px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pricing-card-v4:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.06);
+}
+
+/* --- Theme: Light --- */
+.pricing-card-v4.light {
+    background: #ffffff;
+    border: 1.5px solid #f1f5f9;
+}
+
+/* --- Theme: Dark --- */
+.pricing-card-v4.dark {
+    background: #0b1120;
+    color: #ffffff;
+    border: 1.5px solid #0b1120;
+    box-shadow: 0 50px 100px -20px rgba(11, 17, 32, 0.3);
+}
+
+.pricing-card-v4.dark .pop-badge-v4 {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: #4f46e5;
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 950;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* --- Card Header v4 --- */
+.card-top-v4 { margin-bottom: 50px; }
+
+.plan-title-v4 {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #94a3b8;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.price-box-v4 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.p-curr { font-size: 1.6rem; font-weight: 950; color: #0b1120; }
+.p-amt { 
+    font-size: clamp(1.9rem, 5vw, 1.5rem); 
+    font-weight: 950; 
+    letter-spacing: -0.05em; 
+    line-height: 0.9;
+    color: #0b1120;
+}
+
+.dark .p-curr, .dark .p-amt { color: #ffffff; }
+
+.plan-lead-v4 {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.dark .plan-lead-v4 { color: rgba(255, 255, 255, 0.6); }
+
+/* --- Card Middle v4 --- */
+.card-middle-v4 { flex: 1; margin-bottom: 60px; }
+
+.feat-group-title {
+    font-size: 0.8rem;
+    font-weight: 950;
+    color: #0b1120;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    letter-spacing: 0.12em;
+}
+
+.dark .feat-group-title { color: #ffffff; }
+
+.feat-list-v4 { list-style: none; padding: 0; display: grid; gap: 20px; }
+
+.feat-list-v4 li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 1.15rem;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.dark .feat-list-v4 li { color: #ffffff; }
+
+.feat-check {
+    width: 24px;
+    height: 24px;
+    background: rgba(79, 70, 229, 0.08);
+    color: #4f46e5;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.dark .feat-check {
+    background: rgba(255, 255, 255, 0.1);
+    color: #4f46e5;
+}
+
+/* --- Card Action v4 --- */
+.p-btn-v4 {
+    display: block;
+    padding: 22px;
+    text-align: center;
+    border-radius: 18px;
+    font-weight: 950;
+    font-size: 1.15rem;
+    text-decoration: none;
+    transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.p-btn-v4.primary {
+    background: #4f46e5;
+    color: #ffffff;
+    box-shadow: 0 15px 40px rgba(79, 70, 233, 0.25);
+}
+
+.p-btn-v4.primary:hover { transform: scale(1.02); background: #4338ca; }
+
+.p-btn-v4.outline {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    color: #1e293b;
+}
+
+.p-btn-v4.outline:hover { border-color: #0b1120; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+
+/* --- Responsive Hub v4 --- */
+@media (max-width: 1100px) {
+    .pricing-grid-v4 { grid-template-columns: 1fr; gap: 40px; padding: 0 24px; }
+    .pricing-card-v4 { padding: 50px 32px; transform: none !important; }
+}
+
+@media (max-width: 768px) {
+    .pricing-head-v4 h2 { font-size: clamp(2rem, 8vw, 3rem); }
+    .pricing-head-v4 p { font-size: 1.1rem; }
+    .p-curr { font-size: 1.2rem; }
+}

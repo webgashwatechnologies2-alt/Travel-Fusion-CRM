@@ -1,0 +1,227 @@
+/**
+ * SolutionsGrid - "High-Fidelity Cinematic" Redesign (v5)
+ * Engineered for State-of-the-Art Travel SaaS
+ */
+
+ .solutions-modern {
+    padding: clamp(8rem, 0w, 15rem) 0;
+    background: #0b0e1a; /* Dark background for high-tech cinematic look */
+    position: relative;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+/* Cinematic Glow Layers */
+.solutions-modern::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(46, 49, 145, 0.15) 0%, transparent 70%);
+    filter: blur(80px);
+    pointer-events: none;
+}
+
+.solutions-modern::after {
+    content: '';
+    position: absolute;
+    bottom: -200px;
+    left: -200px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(200, 50, 127, 0.1) 0%, transparent 70%);
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.modern-header {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 120px;
+    position: relative;
+    z-index: 10;
+}
+
+.modern-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 24px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #4f8ef7;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 950;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modern-title {
+    font-size: clamp(2.8rem, 7vw, 4.2rem);
+    font-weight: 950;
+    color: #ffffff;
+    line-height: 1.0;
+    margin-bottom: 28px;
+    letter-spacing: -0.05em;
+}
+
+.gradient-accent {
+    background: linear-gradient(135deg, #4f8ef7 0%, #c8327f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.modern-desc {
+    font-size: 1.35rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.7;
+    max-width: 750px;
+    margin: 0 auto;
+    font-weight: 600;
+}
+
+/* ══════════════════════════════════════════════════════
+   CINEMATIC CARD GRID
+   ══════════════════════════════════════════════════════ */
+.modern-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    perspective: 2000px;
+}
+
+.modern-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 48px;
+    padding: 70px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.5);
+    z-index: 5;
+    overflow: hidden;
+}
+
+.modern-card:hover {
+    transform: translateY(-20px) rotateY(10deg) scale(1.02);
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 
+        0 60px 120px -30px rgba(79, 142, 247, 0.15),
+        0 10px 20px -10px rgba(0, 0, 0, 0.8);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 48px;
+}
+
+.icon-wrapper {
+    width: 74px;
+    height: 74px;
+    background: linear-gradient(135deg, rgba(79, 142, 247, 0.15), rgba(200, 50, 127, 0.15));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4f8ef7;
+    transition: all 0.5s ease;
+    backdrop-filter: blur(5px);
+}
+
+.modern-card:hover .icon-wrapper {
+    color: #ffffff;
+    background: linear-gradient(135deg, #4f8ef7 0%, #c8327f 100%);
+    transform: translate(-10px, -10px) rotate(-10deg) scale(1.2);
+    box-shadow: 0 15px 35px rgba(79, 142, 247, 0.3);
+}
+
+.card-number {
+    font-size: 6rem;
+    font-weight: 950;
+    color: rgba(255, 255, 255, 0.02);
+    position: absolute;
+    top: 50%;
+    right: -20px;
+    transform: translateY(-50%);
+    font-family: inherit;
+    line-height: 0.8;
+    user-select: none;
+    transition: 0.5s;
+    pointer-events: none;
+}
+
+.modern-card:hover .card-number {
+    color: rgba(255, 255, 255, 0.06);
+    right: 10px;
+}
+
+.card-content h3 {
+    font-size: 1.8rem;
+    font-weight: 950;
+    color: #ffffff;
+    margin-bottom: 20px;
+    letter-spacing: -0.03em;
+    position: relative;
+    z-index: 10;
+}
+
+.card-content p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 54px;
+    font-weight: 500;
+    position: relative;
+    z-index: 10;
+}
+
+.card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 950;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    padding: 18px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    width: 100%;
+}
+
+.card-cta:hover {
+    gap: 18px;
+    color: #4f8ef7;
+}
+
+/* --- Responsive Hub --- */
+@media (max-width: 1200px) {
+    .modern-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+    }
+    .solutions-modern { padding: 120px 0; }
+    .modern-card { padding: 50px 32px; }
+}
+
+@media (max-width: 768px) {
+    .modern-title { font-size: 2.8rem; }
+    .modern-desc { font-size: 1.2rem; }
+    .modern-grid { grid-template-columns: 1fr; }
+    .modern-card { padding: 60px 32px; border-radius: 40px; }
+    .card-number { font-size: 4rem; top: 20%; right: 0; transform: none; }
+}

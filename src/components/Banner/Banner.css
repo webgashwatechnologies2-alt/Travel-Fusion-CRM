@@ -1,0 +1,214 @@
+/**
+ * Banner - Ulitmate "Floating Hub" Redesign
+ * Featuring fl2.png background
+ */
+
+ .ultimate-banner {
+    position: relative;
+    padding: clamp(8rem, 12vw, 12rem) 0;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    background: #0a0c10;
+    overflow: hidden;
+}
+
+/* --- Optimized Background --- */
+.banner-bg-container {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.banner-blur-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg, 
+        rgba(10, 12, 16, 0.85) 0%, 
+        rgba(46, 49, 145, 0.4) 50%, 
+        rgba(200, 50, 127, 0.3) 100%
+    );
+    backdrop-filter: blur(8px);
+    z-index: 2;
+}
+
+.banner-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+    filter: grayscale(0.2);
+}
+
+.relative-z {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+/* --- Centered Floating Hub --- */
+.banner-floating-hub {
+    max-width: 960px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 40px;
+    padding: 80px 100px;
+    text-align: center;
+    box-shadow: 
+        0 40px 100px -20px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(200, 50, 127, 0.1);
+    transition: transform 0.4s ease;
+    position: relative;
+}
+
+.banner-floating-hub:hover {
+    transform: translateY(-8px);
+    border-color: rgba(200, 50, 127, 0.3);
+}
+
+.hub-header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.hub-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.hub-title {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 950;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    color: #ffffff;
+    letter-spacing: -0.04em;
+}
+
+.hub-gradient {
+    background: linear-gradient(135deg, #fff 0%, #c8327f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hub-description {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 50px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Action Row --- */
+.hub-action-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.hub-btn-primary {
+    background: #ffffff;
+    color: #0a0c10;
+    padding: 18px 44px;
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.hub-btn-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(200, 50, 127, 0.3);
+    background: #fdfdfd;
+}
+
+.hub-mini-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    padding-left: 40px;
+}
+
+.mini-stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+    transition: color 0.3s;
+}
+
+.mini-stat svg {
+    color: #c8327f;
+}
+
+.mini-stat:hover {
+    color: #ffffff;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+    .banner-floating-hub {
+        padding: 60px 40px;
+        margin: 0 20px;
+    }
+
+    .hub-action-row {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .hub-mini-stats {
+        border-left: none;
+        padding-left: 0;
+        text-align: center;
+        flex-direction: row;
+        justify-content: center;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .ultimate-banner {
+        padding: 80px 0;
+    }
+
+    .hub-title {
+        font-size: 2.25rem;
+    }
+
+    .hub-description {
+        font-size: 1rem;
+    }
+
+    .hub-btn-primary {
+        width: 100%;
+        justify-content: center;
+    }
+}
